@@ -40,14 +40,16 @@ tensorboard --logdir runs/task8
 Each user's last two interactions are held out in chronological order:
 second-to-last for validation and last for test. This gives 98,114 training
 ratings, 943 validation ratings, and 943 test ratings. The ranking metrics use
-held-out ratings of at least four stars as relevant items.
+held-out ratings of at least four stars as relevant items. Test rankings
+exclude items the user rated in either training or validation.
 
 The model scores a user/movie pair with the dot product of their embeddings,
 with optional user and item biases. The best validation ranking came from
 16 latent factors with Adam, L2 regularization of `1e-4`, and no biases. It
-achieved **0.1091 Recall@10**, **0.0528 NDCG@10**, and **1.2376 RMSE** on the
-test split. Its test catalog coverage was **4.22%**. The baseline comparisons
-and remaining ranking metrics are in the [results report](reports/results.md).
+achieved **0.1091 Recall@10**, **0.0529 NDCG@10**, and **1.2376 RMSE** on the
+test split. Its test catalog coverage was **4.22%**. Most Popular had the
+highest test NDCG@10 (**0.0629**) on the same candidate sets. See the
+[full baseline and model comparison](reports/results.md).
 
 ## Project structure
 
