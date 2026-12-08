@@ -2,7 +2,12 @@
 
 This project uses MovieLens 100k.
 
-The notebook downloads and extracts the dataset automatically if it is not found locally.
+Download the dataset from the repository root before running the temporal benchmark.
+
+```bash
+curl -fL https://files.grouplens.org/datasets/movielens/ml-100k.zip -o data/ml-100k.zip
+unzip data/ml-100k.zip -d data
+```
 
 Expected local layout after download:
 
@@ -15,3 +20,6 @@ data/
 ```
 
 The dataset itself should not be committed to git.
+
+The [first iteration notebook](../notebooks/matrix_factorization_recommender.ipynb)
+also downloads the dataset when its local copy is missing.

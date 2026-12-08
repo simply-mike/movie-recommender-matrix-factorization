@@ -1,15 +1,6 @@
 # Source code
 
-The current version is notebook-first.
-
-Recommended future split:
-
-```text
-src/
-├── data.py          # MovieLens loading and temporal split
-├── baselines.py     # Most Popular, User-CF, Item-CF
-├── model.py         # matrix factorization model
-├── train.py         # training loop
-├── metrics.py       # RMSE and ranking metrics
-└── utils.py
-```
+- [`temporal_protocol.py`](temporal_protocol.py) prepares time-based windows,
+  builds candidate masks, and computes ranking metrics.
+- [`temporal_ranking.py`](temporal_ranking.py) runs model selection and evaluates
+  the selected rankers on the final holdout.
