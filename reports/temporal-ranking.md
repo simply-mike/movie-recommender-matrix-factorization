@@ -24,10 +24,10 @@ measures rating prediction and ranking on a per-user leave-two-out split.
 
 ## Reproduce
 
-From the repository root with the project environment active:
+Run from the repository root.
 
 ```bash
-python -m src.temporal_ranking --ratings data/ml-100k/u.data --seed 42
+uv run --locked python -m src.temporal_ranking --ratings data/ml-100k/u.data --seed 42
 ```
 
 ## Results

@@ -1,5 +1,3 @@
-"""Compare top-k rankers on a globally time-ordered MovieLens 100K split."""
-
 import argparse
 import json
 from pathlib import Path
@@ -10,7 +8,6 @@ import torch
 import torch.nn.functional as F
 from torch import nn
 
-
 from src.temporal_protocol import (
     TEST_START,
     VALIDATION_WINDOWS,
@@ -18,7 +15,6 @@ from src.temporal_protocol import (
     prepare_window,
     ranking_metrics,
 )
-
 
 VARIANTS = {
     "most_popular": "most_popular",
@@ -134,7 +130,7 @@ def run_benchmark(ratings: pd.DataFrame, seed: int) -> dict:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description="Compare top-k rankers on a globally time-ordered MovieLens 100K split.")
     parser.add_argument("--ratings", type=Path, default=Path("data/ml-100k/u.data"))
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()

@@ -1,10 +1,7 @@
-"""Build and score ranking queries with a shared temporal cutoff."""
-
 from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
-
 
 K = 10
 VALIDATION_WINDOWS = ((0.45, 0.55), (0.60, 0.70), (0.75, 0.85))
