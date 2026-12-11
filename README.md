@@ -51,4 +51,4 @@ uv run --locked python -m unittest discover -s tests -v
 
 - [Temporal protocol](src/temporal_protocol.py) defines cutoffs, candidate sets, and ranking metrics.
 - [Benchmark](src/temporal_ranking.py) trains and compares the models.
-- [First iteration notebook](notebooks/matrix_factorization_recommender.ipynb) contains the original rating-prediction and ranking experiments.
+- [First iteration report](notebooks/matrix_factorization_recommender.ipynb) presents the rating-prediction and per-user ranking results. See the [reproduction command](reports/results.md#reproduce) for this benchmark.

@@ -6,4 +6,4 @@ reg_list: [1.0e-4, 1.0e-3]
 num_epochs: 15
 batch_size: 2048
 learning_rate: 5.0e-3
-log_root: runs/task8
+log_root: runs/movie-recommender/ratings

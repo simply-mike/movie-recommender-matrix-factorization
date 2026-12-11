@@ -2,8 +2,8 @@
 
 The benchmark evaluates recommendations at a shared point in time and trains
 BPR directly on pairs of positive and unobserved items. The
-[first iteration notebook](../notebooks/matrix_factorization_recommender.ipynb)
-measures rating prediction and ranking on a per-user leave-two-out split.
+[first iteration report](../notebooks/matrix_factorization_recommender.ipynb)
+presents rating prediction and ranking on a per-user leave-two-out split.
 
 ## Protocol
 
