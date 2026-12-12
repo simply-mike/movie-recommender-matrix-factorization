@@ -12,9 +12,10 @@ dependencies = [
 ]
 
 [dependency-groups]
+ci = ["numpy", "pandas", "ruff>=0.17.7"]
 dev = [
+    { include-group = "ci" },
     "jupyter",
-    "ruff>=0.17.7",
     "tensorboard",
     "tqdm",
 ]
