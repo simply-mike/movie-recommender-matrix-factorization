@@ -11,6 +11,13 @@
 Top-10 recommendation benchmark for MovieLens 100K. It compares time-decayed
 popularity, EASE, and BPR matrix factorization on a shared temporal split.
 
+## Use cases
+
+Use the benchmark to choose a candidate model for a personalized movie row
+for returning users. Compare whether it surfaces future favorites higher in
+the list and how much of the catalog it recommends across users. The test
+measures recommendations for users and movies with prior rating history.
+
 ## Quick start
 
 Requires Python 3.12 and uv. Run these commands from the repository root in a fresh clone.
@@ -22,11 +29,25 @@ unzip data/ml-100k.zip -d data
 uv run --locked python -m src.temporal_ranking --ratings data/ml-100k/u.data --seed 42
 ```
 
-The benchmark selects model settings across three earlier validation windows,
-refits on the first 85,000 ratings, and evaluates the last 15,000. For each
-test user, it ranks movies from the training catalog after masking movies the
-user already rated. The command prints metrics and paired confidence intervals
-as JSON.
+The command prints ranking metrics and paired confidence intervals as JSON.
+
+## How it works
+
+1. The [temporal protocol](src/temporal_protocol.py) sorts ratings by timestamp,
+   treats ratings of at least four stars as positive feedback, and uses three
+   earlier validation windows to tune model settings. The final test uses
+   the last 15,000 ratings after fitting on the first 85,000.
+2. The [benchmark](src/temporal_ranking.py) scores candidates three ways.
+   The popularity baseline counts ratings with a 60-day half-life, giving
+   more weight to recent activity.
+   EASE learns linear item-to-item weights from co-occurring positive
+   ratings. BPR learns user and movie embeddings by ranking positive
+   movies above sampled unrated movies.
+3. Each model ranks the same training catalog for each eligible test user
+   after masking every movie the user already rated. NDCG@10 rewards putting
+   relevant movies near the top, Recall@10 measures how many held-out favorites
+   appear in the list, and catalog coverage counts the share of unique movies
+   recommended across users.
 
 ## Results
 
